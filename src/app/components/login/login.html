@@ -1,0 +1,51 @@
+<div class="login-container">
+  <div class="login-card">
+    
+    <h2>{{ isSignUpMode ? '♟ Create Chess Profile' : '♟ Chess Gateway Entrance' }}</h2>
+    <p class="subtitle">{{ isSignUpMode ? 'Register New Local Gameplay Account' : 'Secure Application Authentication Key' }}</p>
+    
+    <form [formGroup]="loginForm" (ngSubmit)="onAuthSubmit()">
+      
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" formControlName="email" placeholder="player@chesscore.com" />
+        <div *ngIf="email && email.invalid && email.touched" class="error-alert">
+          <small *ngIf="email.errors?.['required']">Email mapping data is strictly mandatory.</small>
+          <small *ngIf="email.errors?.['email']">Please construct a legitimate syntax email architecture format structure.</small>
+        </div>
+  </div>
+
+      <div class="form-group">
+        <label>Access Security Key (Password)</label>
+        <input type="password" formControlName="password" placeholder="Min 5 characters, 1 Caps, 1 Symbol" />
+        <div *ngIf="password && password.invalid && password.touched" class="error-alert">
+          <small *ngIf="password.errors?.['required']">Authentication entry access password is required.</small>
+          <small *ngIf="password.errors?.['pattern']">Key demands a minimum of 5 character allocations, one uppercase capitalized letter (CAPS), and one structural special symbol character (e.g. !, @, #, $).</small>
+        </div>
+      </div>
+
+      <div *ngIf="errorMessage" class="global-error">{{ errorMessage }}</div>
+      <div *ngIf="successMessage" class="global-success">{{ successMessage }}</div>
+      
+      <button type="submit" [disabled]="loginForm.invalid" class="submit-btn">
+        {{ isSignUpMode ? 'Register Profile Hardware' : 'Unlock Application Entry' }}
+      </button>
+
+      <div class="toggle-view-footer">
+        <p>
+          {{ isSignUpMode ? 'Already possess credentials on this terminal node?' : 'New operator on this station grid?' }}
+          <a href="javascript:void(0)" (click)="toggleAuthMode()">
+            {{ isSignUpMode ? 'Sign In Now' : 'Create Account' }}
+          </a>
+        </p>
+      </div>
+
+      <div class="database-actions">
+        <button type="button" class="clear-db-btn" (click)="$event.preventDefault(); clearSavedAccounts()">
+          ⚙ Factory Reset Application Local Storage Memory
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<div class="lobby-container">
+  
+  <header class="lobby-header">
+    <div class="header-left">
+      <h2>⚔ Select Your Simulation Execution Path</h2>
+      <p class="subtitle">Operational Command Matrix Terminal</p>
+    </div>
+    <button class="logout-anchor-btn" (click)="onGlobalLogoutRequest()">🔌 Secure Logout</button>
+  </header>
+
+  <div class="modes-grid">
+    
+    <section class="mode-card puzzle-theme">
+      <div class="card-icon">🧩</div>
+      <h3>Tactical Puzzle Arena</h3>
+      <p class="card-desc">Modeled directly after Lichess Tactics rules. Analyzes a pre-configured historical critical chess position sequence where you must locate the explicit forcing lines to secure victory components.</p>
+      
+      <div class="mode-meta-preview">
+        <span class="pill-tag">Stream Format: Static Scenario</span>
+        <span class="pill-tag rating">Target ELO: 1720</span>
+      </div>
+
+      <button class="launch-btn puzzle-btn" (click)="launchGameMode('puzzle', 'ai')">
+        Initialize Tactical Puzzle Engine
+      </button>
+    </section>
+
+    <section class="mode-card match-theme">
+      <div class="card-icon">🪓</div>
+      <h3>Full Arena Combat Engine</h3>
+      <p class="card-desc">Spins up a comprehensive 64-square operational matrix board from standard initial tournament setups. Enforces all standard international federation rule logs.</p>
+      
+      <div class="match-config-panel">
+        <label class="config-title">Configure Match Battle Parameters:</label>
+        
+        <div class="radio-selector-group">
+          <label class="radio-block">
+            <input type="radio" name="combatVariant" value="pvp" [(ngModel)]="selectedSubMode">
+            <div class="radio-custom-label">
+              <span class="mode-symbol">👥</span>
+              <div>
+                <strong>Player vs Player</strong>
+                <small>Local Pass-and-Play Screen Matrix</small>
+              </div>
+            </div>
+          </label>
+          
+          <label class="radio-block">
+            <input type="radio" name="combatVariant" value="pvai" [(ngModel)]="selectedSubMode">
+            <div class="radio-custom-label">
+              <span class="mode-symbol">🤖</span>
+              <div>
+                <strong>Player vs AI Engine Bot</strong>
+                <small>Automated Background Random Logic Decision Loop</small>
+              </div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <button class="launch-btn match-btn" (click)="launchGameMode('match', selectedSubMode)">
+        Initialize Full Board Arena
+      </button>
+    </section>
+
+  </div>
+</div>

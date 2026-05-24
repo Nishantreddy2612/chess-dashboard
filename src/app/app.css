@@ -1,0 +1,32 @@
+/* GLOBAL CORE SCHEME RESET AND COLOR LANGUAGE VARIABLES */
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #0f172a;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #f8fafc;
+}
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.global-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1e293b;
+  color: #f8fafc;
+  padding: 15px 30px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  border-bottom: 1px solid #334155;
+}
+.nav-brand { display: flex; align-items: center; gap: 12px; }
+.brand-icon { font-size: 26px; color: #38bdf8; }
+.nav-brand h1 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: 0.5px; }
+.nav-status { display: flex; align-items: center; }
+.status-indicator.ready { color: #34d399; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+.main-viewport-stage { flex: 1; width: 100%; box-sizing: border-box; background: #0f172a; }
+.global-footer { background-color: #1e293b; color: #64748b; text-align: center; padding: 12px; font-size: 11px; letter-spacing: 0.5px; border-top: 1px solid #334155; }

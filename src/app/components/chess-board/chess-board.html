@@ -1,0 +1,112 @@
+<div class="game-arena-wrapper">
+  
+  <header class="status-control-panel">
+    <div class="status-alert-badge">
+      <h3>🏟 Active Gameplay Arena Node</h3>
+      <p class="status-text" [class.game-over-alert]="isGameOver()">{{ gameStatusMessage() }}</p>
+    </div>
+    <div class="action-buttons-group">
+      <button class="action-btn forfeit-trigger-btn" [disabled]="isGameOver()" (click)="triggerForfeitConfirmationRequest()">🏳 Forfeit / Resign</button>
+      <button class="action-btn reset-btn" (click)="resetGameSession()">🔄 Reset Board State</button>
+      <button class="action-btn exit-btn" (click)="onExitArenaView()">🚪 Exit to Lobby</button>
+    </div>
+  </header>
+
+  <div class="arena-split-grid">
+    
+    <main class="chess-board-grid">
+      <div class="board-row" *ngFor="let row of boardMatrix; let rIndex = index">
+        <div 
+          class="board-square" 
+          *ngFor="let piece of row; let cIndex = index"
+          (click)="onSquareClick(rIndex, cIndex)"
+          [ngClass]="{
+            'light-square': (rIndex + cIndex) % 2 === 0,
+            'dark-square': (rIndex + cIndex) % 2 !== 0,
+            'highlighted-selection': selectedSquare?.row === rIndex && selectedSquare?.col === cIndex
+          }">
+          
+          <span class="chess-piece-token" [class.black-piece]="piece.startsWith('b')">
+            {{ getPieceSymbol(piece) }}
+          </span>
+
+        </div>
+      </div>
+    </main>
+
+    <aside class="game-ledger-card">
+      <h4>📜 Live Game Algebraic Log Notation</h4>
+      <div class="ledger-scroll-view">
+        <ol class="move-list-ordered">
+          <li *ngFor="let record of gameHistory">
+            <span class="move-notation-pill">{{ record }}</span>
+          </li>
+        </ol>
+        <p *ngIf="gameHistory.length === 0" class="empty-ledger-prompt">No operational maneuvers logged yet. Advance a white pawn coordinate!</p>
+      </div>
+    </aside>
+
+  </div>
+
+  /* MODULE SUB-POPUP 1: FORFEIT VERIFICATION OVERLAY DIALOGUE BOX              */
+  /* ======================================================================== */
+  <div class="modal-overlay" *ngIf="showForfeitVerificationPopup()">
+    <div class="modal-card forfeit-alert-box">
+      <div class="modal-alert-icon">⚠️</div>
+      <h3>Confirm Resignation Protocol?</h3>
+      <p class="modal-prompt-desc">You are attempting to abandon an active battlefield configuration state. This action will terminate processing matrices and record a definitive DEFEAT log status profile entry inside the telemetry index tracker database. Confirm choice?</p>
+      <div class="modal-action-row">
+        <button class="modal-btn confirm-action-btn" (click)="executeHardForfeitSubmission()">Yes, Confirm Surrender</button>
+        <button class="modal-btn cancel-action-btn" (click)="cancelForfeitActionBypass()">No, Continue Match</button>
+      </div>
+    </div>
+  </div>
+
+  /* MODULE SUB-POPUP 2: PRODUCTION POST-MATCH ENGINE GAME ANALYTICS MODAL     */
+  /* ======================================================================== */
+  <div class="modal-overlay" *ngIf="showEndAnalyticsModal()">
+    <div class="modal-card analytics-summary-box">
+      <header class="analytics-modal-header">
+        <span class="analytics-trophy">📊</span>
+        <h3>Post-Match Metrics Analytics Summary</h3>
+        <p class="analytics-subtitle">Engine Ingestion Performance Checklist Complete</p>
+      </header>
+
+      <main class="analytics-metrics-table" *ngIf="compiledStats">
+        <div class="metric-row summary-banner-row" [ngClass]="compiledStats.outcome.toLowerCase()">
+          <span class="metric-label">Calculated Combat Result:</span>
+          <span class="metric-value outcome-status">{{ compiledStats.outcome | uppercase }}</span>
+        </div>
+        
+        <div class="metric-data-grid">
+          <div class="metric-cell">
+            <small>Termination Vector Reason</small>
+            <strong>{{ compiledStats.terminationReason }}</strong>
+          </div>
+          <div class="metric-cell">
+            <small>Total Move Coordinates Executed</small>
+            <strong>{{ compiledStats.totalMovesExecuted }} steps</strong>
+          </div>
+          <div class="metric-cell">
+            <small>Active Gameplay Format Engine</small>
+            <strong>{{ compiledStats.activeMatchFormat }}</strong>
+          </div>
+          <div class="metric-cell">
+            <small>Target Opponent Protocol Type</small>
+            <strong>{{ compiledStats.opponentType }}</strong>
+          </div>
+          <div class="metric-cell">
+            <small>Terminal Engine Turn Assignment</small>
+            <strong>{{ compiledStats.finalTurnColor }} System Track</strong>
+          </div>
+        </div>
+      </main>
+
+      <footer class="analytics-modal-footer">
+        <button class="modal-close-btn" (click)="showEndAnalyticsModal.set(false)">Dismiss Statistics Metrics View</button>
+        <button class="modal-close-btn arena-return-btn" (click)="onExitArenaView()">Return straight to Mission Control Lobby</button>
+      </footer>
+    </div>
+  </div>
+
+</div>
